@@ -1,6 +1,6 @@
 <p>Example Format for "places":</p>
 <pre>
-[
+var places = [
 	{
 		id: 0,
 		name: 'Denver',
@@ -26,14 +26,14 @@
 
 <p>Example Format for "people":</p>
 <pre>
-[
+var people = [
 	{
 		id: 0,
 		name: 'Johnny Mercer',
 		link: 'https://www.google.com/?q=johnny+mercer',
 		image: 'http://ichef.bbci.co.uk/images/ic/256x256/p02h3qv2.jpg',
 		locations: [
-		['32.0835','-81.0998']
+			['32.0835','-81.0998']
 		],
 		places: [0]
 	},
@@ -59,4 +59,20 @@
 		places: [1]
 	}
 ]
+</pre>
+
+<p>Create your relational map object</p>
+<pre>
+var rm = new relationalMap('map');
+</pre>
+
+<p>Add data to map objects and create the map</p>
+<pre>
+rm.addOjectType('places','#ff0000',places);
+rm.addOjectType('people','#00ff00',people);
+</pre>
+
+<p>Finally, create your map</p>
+<pre>
+rm.createMap();
 </pre>
